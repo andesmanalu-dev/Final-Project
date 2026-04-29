@@ -1,0 +1,493 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 20px;
+
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: -1;
+}
+
+/* HEADER */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(90deg, #00979D, #006d70);
+    padding: 15px 30px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Judul */
+.header-container h1 {
+    margin: 0;
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Subtitle kecil */
+.header-container .subtitle {
+    font-size: 14px;
+    color: #dffefe;
+}
+
+/* Bungkus teks */
+.header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Nav tetap bersih */
+.header-container nav {
+    background: none;
+    padding: 0;
+}
+/* NAVBAR UTAMA */
+nav {
+    background: linear-gradient(90deg, #006d70, #00979D);
+    display: flex;
+    justify-content: flex-end; /* ⬅️ pindah ke kanan */
+    align-items: center;
+    gap: 25px;
+    padding-right: 30px; /* kasih jarak dari kanan */
+    
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: rgb(4, 52, 56);
+    text-decoration: none;
+    padding: 15px 10px;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    background: yellow;
+    left: 0;
+    bottom: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+    
+}
+
+nav a:hover {
+    color: #ffeb3b;
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+nav a.active {
+    color: #ffeb3b;
+}
+
+/* SUB NAVBAR */
+.sub-nav {
+    background: linear-gradient(90deg, #004f52, #007c80);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    position: sticky;
+    top: 60px;
+    z-index: 999;
+}
+
+.sub-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 10px;
+    font-weight: bold;
+    position: relative;
+}
+
+.sub-nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    background: yellow;
+    left: 0;
+    bottom: 5px;
+    transition: 0.3s;
+}
+
+.sub-nav a:hover::after,
+.sub-nav a.active::after {
+    width: 100%;
+}
+
+.sub-nav a:hover {
+    color: #ffeb3b;
+}
+main {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+section {
+    margin-bottom: 30px;
+}
+/* CONTENT */
+.content {
+    /* padding: 10px; */
+    max-width: 900px;
+    margin: auto;
+
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+
+    /* position: absolute; */
+    max-height: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    visibility: hidden;
+    /* display: none;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s ease; */
+}
+.content.active img {
+    width: 50%;
+    height: auto;
+    margin-top: 10px;
+    margin-left: 30px;
+    border-radius: 10px;
+}
+.content.active {
+    padding: 20px;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    max-height: 4000px;
+    /* position: relative; */
+    /* display: block;
+    opacity: 1;
+    transform: translateY(0); */
+}
+.content.active h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #017478;
+}
+.content.active p {
+    margin-top: 15px;
+    margin-left: 35px;
+    text-align: justify;
+}
+.content-list {
+    list-style-type: square;
+    margin-left: 65px;
+    margin-top: 10px;
+}
+.content-list2 {
+    margin-left: 15px;
+}
+.content h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+    color: #017478;
+}
+.content h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    margin-left: 30px;
+    /* color: #017478; */
+}
+.content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    margin-left: 55px;
+    /* color: #017478; */
+}
+.content p {
+    margin-top: 10px;
+    margin-left: 50px;
+    text-align: justify;
+}
+.box {
+    background: #ecf0f1;
+    padding: 10px;
+    border-left: 5px solid #3498db;
+    margin: 10px 0;
+}
+.code-box {
+    background-color: #24565f;
+    color: #c5e8d7;
+    padding: 20px;
+    border-radius: 40px;
+    border-style: double;
+    border-width: 15px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+
+    /* background-image: url("arduino_logo.png"); /* nama file gambar */
+    /* background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 80px; */
+    background-image: 
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png"),
+        url("arduino_logo.png");
+
+    background-repeat: no-repeat;
+
+    background-position:
+        10% 20%,
+        80% 15%,
+        30% 70%,
+        90% 80%,
+        60% 40%,
+        15% 85%,
+        70% 25%,
+        25% 60%,
+        50% 90%;
+
+    background-size:
+        40px,
+        60px,
+        50px,
+        45px,
+        55px,
+        35px,
+        70px,
+        85px,
+        65px;
+
+    opacity: 0.95;
+    background-blend-mode: soft-light;
+}
+/* Footer */
+footer {
+    background-color: #00979D;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+/* CONTACT PAGE */
+.contact-section {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.contact-form {
+    margin-top: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: none;
+}
+
+.contact-form button {
+    width: 50%;
+    padding: 12px;
+    background-color: #007BFF;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #0056b3;
+}
+
+/* Tambahan untuk form baru */
+
+.contact-form p {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Tambahin select biar sama kayak input */
+.contact-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* OPTIONAL: biar tombol reset beda warna */
+.contact-form button[type="reset"] {
+    background-color: #6c757d;
+    margin-top: 30px;
+}
+
+.contact-form button[type="reset"]:hover {
+    background-color: #5a6268;
+}
+
+#status {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* --KATALOG PRODUK-- */
+
+/* Container produk */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+/* Card produk */
+.product {
+    background: white;
+    width: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.product:hover {
+    transform: translateY(-10px);
+}
+
+/* Gambar produk */
+.product img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* Nama produk */
+.product h3 {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #006d70;
+}
+
+/* Harga */
+.product p {
+    color: #00979D;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Tombol beli */
+.product a {
+    display: block;
+    margin: 12px;
+    padding: 10px;
+    background: #00979D;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* Hover tombol */
+.product a:hover {
+    background: #006d70;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .product {
+        width: 90%;
+    }
+}
+
+/* ===== VIDEO YOUTUBE ===== */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Responsive video untuk mobile */
+@media (max-width: 600px) {
+    .video-container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+}

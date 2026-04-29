@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Arduino Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header-container">
+        <div class="header-text">
+            <h1>Arduino Learning</h1>
+            <div class="subtitle">Belajar Elektronika dengan Mudah & Menyenangkan</div>
+        </div>
+
+        <nav>
+            <a href="firstpage.html">Home</a>
+            <a href="materi.html">Materi</a>
+            <a href="https://www.arduino.cc/" target="_blank">About</a>
+            <a href="produk.html">Product</a> 
+            <a href="contact.html" >Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <h2>Hubungi Kami</h2>
+            <p>Silakan kirim pesan Anda melalui form berikut:</p>
+
+            <form id="contactForm" class="contact-form" >
+                <p>
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required>
+                </p>
+
+                <p>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+                </p>
+
+                <p>
+                    <label for="subjek">Subjek</label>
+                    <select id="subjek" name="subjek" required>
+                        <option value="">Pilih subjek</option>
+                        <option value="LED">LED</option>
+                        <option value="Buzzer">Buzzer</option>
+                        <option value="Button">Button</option>
+                        <option value="LCD">LCD</option>
+                        <option value="Ultrasonik">Ultrasonik</option>
+                        <option value="Servo">Servo</option>
+                        <option value="Keypad">Project Arduino</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="6" placeholder="Tulis pesan Anda" required></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Kirim Pesan</button>
+                    <button type="reset">Reset</button>
+                </p>
+
+                <p id="status"></p>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Website Arduino Sederhana</p>
+    </footer>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

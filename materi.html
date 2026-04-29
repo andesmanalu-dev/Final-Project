@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header-container">
+        <div class="header-text">
+            <h1>Arduino Learning</h1>
+            <div class="subtitle">Belajar Elektronika dengan Mudah & Menyenangkan</div>
+        </div>
+
+        <nav>
+            <a href="firstpage.html" >Home</a>
+            <a href="materi.html">Materi</a>
+            <a href="https://www.arduino.cc/">About</a>
+            <a href="produk.html">Product</a> 
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SUB MENU -->
+    <nav class="sub-nav">
+        <a href="#" onclick="showContent(event, 'led')" class="active">LED</a>
+        <a href="#" onclick="showContent(event, 'buzzer')">Buzzer</a>
+        <a href="#" onclick="showContent(event, 'button')">Button</a>
+        <a href="#" onclick="showContent(event, 'potensiometer')" >Potensiometer</a>
+        <a href="#" onclick="showContent(event, 'lcd')">LCD</a>
+        <a href="#" onclick="showContent(event, 'servo')">Servo</a>
+        <a href="#" onclick="showContent(event, 'ultrasonik')">Ultrasonik</a>
+        <a href="#" onclick="showContent(event, 'keypad')">Keypad</a>
+    </nav>
+
+    <!-- KONTEN -->
+    <main>
+        <section>
+            <div id="led" class="content active">
+                <h1>LED (Light Emitting Diode)</h1>
+                <img src="LED.jpeg" alt="LED Image">
+                <p>LED adalah komponen elektronika yang dapat memancarkan cahaya ketika dialiri arus listrik.LED banyak digunakan dalam berbagai aplikasi seperti indikator, display, dan pencahayaan.</p>
+                <h2>1. Pengertian LED</h2>
+                <p>LED (Light Emitting Diode) adalah dioda yang memancarkan cahaya saat diberi tegangan maju (forward bias). Berbeda dengan lampu biasa, LED lebih hemat energi dan memiliki umur yang panjang.</p>
+                <h2>2. Fungsi LED</h2>
+                <p>LED memiliki berbagai fungsi dalam aplikasi elektronik, antara lain:</p>
+                <ul class="content-list">
+                    <li>Sebagai indikator(misalnya indikator daya)</li>
+                    <li>Sebagai penerangan/pencahayaan</li>
+                    <li>Sebagai elemen display (LCD,7-Segment, dotmatrix,OLED)</li>
+                    <li>Sebagai elemen dekoratif (misalnya lampu hias)</li>
+                </ul>
+                <h2>3. Karakteristik LED</h2>
+                <p>LED memiliki karakteristik khusus yang perlu diperhatikan saat digunakan dalam rangkaian elektronik:</p>
+                <ul class="content-list">
+                    <li>Tegangan kerja: 1.8V - 3.3V (tergantung warna)</li>
+                    <li>Arus ideal: 10mA - 20mA</li>
+                    <li>Polaritas: memiliki kaki anoda (+) dan katoda (-)</li>
+                </ul>
+                <div class="box">
+                    <strong>Catatan:</strong> LED harus menggunakan resistor agar tidak rusak akibat arus berlebih.
+                </div>
+                <h2>4. Jenis-Jenis LED</h2>
+                <p>LED dapat dibagi menjadi beberapa jenis berdasarkan warna dan aplikasinya:</p>
+                <ul class="content-list">
+                    <li>LED biasa (Merah, Hijau, Biru, Kuning, Putih)</li>
+                    <li>LED RGB (Warna berubah-ubah)</li>
+                    <li>LED SMD (Surface Mount Device)</li>
+                    <li>LED High Power</li>
+                </ul>
+                <h2>6. Contoh Penggunaan LED dengan Arduino</h2>
+                    <pre class = "code-box"><code>
+                    int ledPin = 13;
+
+                    void setup() {
+                        pinMode(ledPin, OUTPUT);
+                    }
+
+                    void loop() {
+                        digitalWrite(ledPin, HIGH); // LED ON
+                        delay(1000);
+                        digitalWrite(ledPin, LOW);  // LED OFF
+                        delay(1000);
+                    }
+                    </code></pre>
+                <h2>7. Kesimpulan</h2>
+                <p>
+                LED adalah komponen penting dalam elektronika yang efisien, tahan lama, dan mudah digunakan,
+                terutama dalam proyek Arduino untuk indikator maupun pencahayaan.
+                </p>
+
+            </div>
+
+            <div id="buzzer" class="content">
+                <h1>Buzzer</h1>
+                <img src="Buzzer.jpg" alt="Buzzer Image">
+                <p>Buzzer adalah komponen elektronika yang digunakan untuk menghasilkan suara. Buzzer sering digunakan sebagai indikator, alarm, atau notifikasi dalam berbagai sistem elektronik, termasuk proyek Arduino.</p>
+                <h2>1. Jenis-Jenis Buzzer</h2>
+                <p>Buzzer dapat dibagi menjadi beberapa jenis berdasarkan cara kerjanya:</p>
+                <ul class="content-list">
+                    <li>
+                        <strong>Buzzer aktif (Active Buzzer):</strong><br>
+                        Buzzer jenis ini memiliki rangkaian osilator internal, sehingga dapat langsung berbunyi ketika diberi tegangan.
+                    </li>
+                    <li><strong>Buzzer pasif (Passive Buzzer):</strong><br>
+                        Buzzer ini tidak memiliki osilator internal, sehingga membutuhkan sinyal PWM (Pulse Width Modulation) dari mikrokontroler untuk menghasilkan suara.
+                    </li>
+                </ul>
+                <h2>2. Spesifikasi Umum</h2>
+                <p>Beberapa spesifikasi umum yang perlu diperhatikan saat menggunakan buzzer:</p>
+                <ul class="content-list">
+                    <li>Tegangan kerja: 3V - 12V (tergantung jenis)</li>
+                    <li>Arus kerja: 20mA - 30mA</li>
+                    <li>Frekuensi suara: 2kHz - 4kHz (tergantung jenis)</li>
+                </ul>
+                <h2>3. Penggunaan Buzzer dengan Arduino</h2>
+                <p>
+                    Buzzer sering digunakan dalam proyek Arduino seperti:
+                </p>
+                <ul class="content-list">
+                    <li>Alarm keamanan</li>
+                    <li>Indikator tombol</li>
+                    <li>Notifikasi sistem</li>
+                    <li>Proyek bel atau reminder</li>
+                </ul>
+                <h2>4. Contoh Kode Arduino untuk Buzzer</h2>
+                <pre class="code-box"><code>
+                    int buzzerPin = 8;
+                    void setup() {
+                        pinMode(buzzerPin, OUTPUT);
+                    }
+
+                    void loop() {
+                        digitalWrite(buzzerPin, HIGH);
+                        delay(1000);
+                        digitalWrite(buzzerPin, LOW);
+                        delay(1000);
+                    }
+                    </code></pre>
+                <h2>5. Kesimpulan</h2>
+                <p>Buzzer adalah komponen sederhana namun sangat berguna dalam berbagai proyek elektronik. Dengan memahami jenis dan cara kerjanya, kita dapat menggunakannya secara optimal dalam sistem berbasis Arduino.</p>
+            </div>
+
+            <div id="button" class="content">
+                <h1>Button</h1>
+                <img src="Button.jpg" alt="Button Image">
+                <p>Button (push button) adalah komponen input sederhana yang digunakan untuk memberikan sinyal digital ke Arduino. Saat tombol ditekan, rangkaian akan berubah dari kondisi terbuka (LOW) menjadi tertutup (HIGH) atau sebaliknya.</p>
+                <h2>1. Cara Kerja Button</h2>
+                <p>Button bekerja sebagai saklar sementara:</p>
+                <ul class="content-list">
+                    <li>
+                        <strong>Tidak ditekan</strong><br>
+                        Button dalam kondisi terbuka, tidak mengalirkan arus.
+                    </li>
+                    <li><strong>Ditekan</strong><br>
+                        Button dalam kondisi tertutup, mengalirkan arus.
+                    </li>
+                </ul>
+                <p>Arduino akan membaca kondisi ini melalui pin digital.</p>
+                <h2>2. Jenis Konfigurasi Button</h2>
+                <p>Beberapa konfigurasi umum yang perlu diperhatikan saat menggunakan button:</p>
+                <ul class="content-list">
+                    <li>
+                        <strong>Pull-Down Resistor</strong><br>
+                        Saat tidak ditekan → LOW (0V)<br>
+                        Saat ditekan → HIGH (5V)
+                    </li>
+                    <li><strong>Pull-Up Resistor</strong><br>
+                        Saat tidak ditekan → HIGH (5V)<br>
+                        Saat ditekan → LOW (0V)
+                    </li>
+                </ul>
+                <div class="box">
+                    <strong>Catatan:</strong> Arduino memiliki internal pull-up resistor, jadi kamu tidak selalu perlu resistor eksternal.
+                </div>
+                <h2>3. Rangkaian Button dengan Arduino</h2>
+                <p>
+                    Button memiliki cara rangkaian seperti:
+                </p>
+                <ul class="content-list">
+                    <li>
+                        <strong>Menggunakan Pull-Down:</strong><br>
+                        Satu kaki button ke 5V<br>
+                        Satu kaki ke pin digital Arduino + resistor ke GND
+                    </li>
+                    <li><strong>Menggunakan Pull-Up:</strong><br>
+                        Satu kaki button ke pin digital Arduino + resistor ke 5V<br>
+                        Satu kaki ke GND
+                    </li>
+                </ul>
+                <h2>4. Contoh Kode Arduino untuk Button</h2>
+                <pre class="code-box"><code>
+                    int buttonPin = 2;
+                    int ledPin = 13;
+
+                    void setup() {
+                        pinMode(buttonPin, INPUT);
+                        pinMode(ledPin, OUTPUT);
+                    }
+
+                    void loop() {
+                        int buttonState = digitalRead(buttonPin);
+
+                        if (buttonState == HIGH) {
+                            digitalWrite(ledPin, HIGH);
+                        } else {
+                            digitalWrite(ledPin, LOW);
+                        }
+                    }
+                    </code></pre>
+                <h2>5. Kesimpulan</h2>
+                <p>Button adalah komponen sederhana namun sangat berguna dalam berbagai proyek elektronik. Dengan memahami jenis dan cara kerjanya, kita dapat menggunakannya secara optimal dalam sistem berbasis Arduino.</p>
+            </div>
+
+            <div id="potensiometer" class="content">
+                <h1>Potensiometer</h1>
+                <img src="Potensiometer.jpg" alt="Potensiometer Image">
+                <p>Potensiometer adalah komponen elektronika berupa resistor variabel yang nilai hambatannya dapat diubah secara manual dengan cara diputar atau digeser. Pada Arduino, potensiometer sering digunakan sebagai input analog.</p>
+                <h2>1. Fungsi Potensiometer</h2>
+                <p>Potensiometer digunakan untuk:</p>
+                <ul class="content-list">
+                    <li>Mengatur kecerahan LED</li>
+                    <li>Mengontrol kecepatan motor</li>
+                    <li>Mengubah frekuensi suara pada buzzer</li>
+                    <li>Mengatur volume pada amplifier</li>
+                </ul>
+                <h2>2. Spesifikasi Umum</h2>
+                <p>Potensiometer memiliki 3 pin:</p>
+                <ul class="content-list">
+                    <li>Pin 1: Tegangan masuk (VCC)</li>
+                    <li>Pin 2: Output analog (SIG)</li>
+                    <li>Pin 3: Ground (GND)</li>
+                </ul>
+                <h2>3. Cara Kerja</h2>
+                <p>
+                    Potensiometer bekerja sebagai pembagi tegangan (voltage divider).<br>Ketika diputar:
+                </p>
+                <ul class="content-list">
+                    <li>Tegangan output berubah (0V – 5V)</li>
+                    <li>Arduino membaca nilai ini melalui pin analog</li>
+                    <li>Nilai dikonversi menjadi 0 – 1023</li>
+                </ul>
+                <h2>4. Contoh Kode Arduino untuk Buzzer</h2>
+                <pre class="code-box"><code>
+                    int potPin = A0;
+                    int nilaiPot = 0;
+
+                    void setup() {
+                        Serial.begin(9600);
+                    }
+
+                    void loop() {
+                        nilaiPot = analogRead(potPin);
+                        Serial.println(nilaiPot);
+                        delay(500);
+                    }
+                    </code></pre>
+                <h2>5. Kesimpulan</h2>
+                <p>Potensiometer adalah komponen penting dalam proyek Arduino sebagai input analog. Dengan potensiometer, pengguna dapat mengontrol berbagai parameter secara langsung dan fleksibel.</p>
+            </div>
+
+            <div id="lcd" class="content">
+                <h1>LCD</h1>
+                <img src="LCD.jpg" alt="LCD Image">
+                <p>LCD (Liquid Crystal Display) adalah perangkat output yang digunakan untuk menampilkan teks atau karakter. Dalam proyek Arduino, LCD sering digunakan untuk menampilkan informasi seperti sensor, status sistem, atau menu.</p>
+                <h2>1. Fungsi LCD</h2>
+                <p>LCD digunakan untuk:</p>
+                <ul class="content-list">
+                    <li>Mengatur kecerahan LED</li>
+                    <li>Mengontrol kecepatan motor</li>
+                    <li>Mengubah frekuensi suara pada buzzer</li>
+                    <li>Mengatur volume pada amplifier</li>
+                </ul>
+                <h2>2. Jenis LCD</h2>
+                <p>Beberapa jenis LCD yang umum digunakan dalam proyek Arduino:</p>
+                <ul class="content-list">
+                    <li><b>Tanpa I2C (Parallel)</b> - Menggunakan banyak pin Arduino</li>
+                    <li><b>Dengan I2C</b> - Hanya menggunakan 2 pin (SDA & SCL)</li>
+                </ul>
+                <h2>3. Cara Kerja</h2>
+                <p>
+                    LCD bekerja dengan menerima sinyal dari Arduino dan menampilkannya dalam bentuk teks atau karakter.<br>Ketika diberi sinyal:
+                </p>
+                <ul class="content-list">
+                    <li>LCD menampilkan teks atau karakter</li>
+                    <li>Arduino mengontrol apa yang ditampilkan melalui kode</li>
+                    <li>Pengguna dapat mengubah tampilan dengan mengubah kode Arduino</li>
+                </ul>
+                <h2>4. Koneksi LCD</h2>
+                <h3>Tanpa I2C</h3>
+                <ul class="content-list">
+                    <li>RS → Pin 12</li>
+                    <li>E → Pin 11</li>
+                    <li>D4–D7 → Pin 5,4,3,2</li>
+                </ul>
+
+                <h3>Dengan I2C</h3>
+                <ul class="content-list">
+                    <li>VCC → 5V</li>
+                    <li>GND → GND</li>
+                    <li>SDA → A4</li>
+                    <li>SCL → A5</li>
+                </ul>
+                <h2>5. Contoh Kode Arduino untuk LCD</h2>
+                <h3>LCD Tanpa I2C</h3>
+                <pre class="code-box"><code>
+                    #include &lt;LiquidCrystal.h&gt;
+
+                    LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+                    void setup() {
+                        lcd.begin(16, 2);
+                        lcd.print("Hello Arduino!");
+                    }
+
+                    void loop() {
+                    }
+                    </code></pre>
+                    <h3>LCD Dengan I2C</h3>
+                <pre class="code-box"><code>
+                    #include &lt;Wire.h&gt;
+                    #include &lt;LiquidCrystal_I2C.h&gt;
+
+                    LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+                    void setup() {
+                        lcd.init();
+                        lcd.backlight();
+                        lcd.print("Hello Arduino!");
+                    }
+
+                    void loop() {
+                    }
+                    </code></pre>
+                <h2>6. Kesimpulan</h2>
+                <p>
+                    LCD merupakan komponen penting dalam Arduino untuk menampilkan informasi.
+                    Dengan penggunaan yang tepat, LCD dapat membantu membuat proyek lebih interaktif.
+                </p>
+            </div>
+            <div id="servo" class="content">
+                <h1>Servo</h1>
+                <img src="Servo.jpg" alt="Servo Image">
+                <p>Servo adalah motor listrik yang dapat dikontrol untuk bergerak ke posisi tertentu (biasanya dalam derajat sudut). Berbeda dengan motor DC biasa, servo memiliki sistem kontrol internal sehingga dapat bergerak dengan presisi.</p>
+                <h2>1. Fungsi Servo</h2>
+                <p>Servo digunakan untuk:</p>
+                <ul class="content-list">
+                    <li>Robotika</li>
+                    <li>Lengan robot</li>
+                    <li>Sistem otomatisasi</li>
+                    <li>Kamera tracking</li>
+                    <li>Pintu otomatis</li>
+                </ul>
+                <h2>2. Jenis Servo</h2>
+                <p>Beberapa jenis servo yang umum digunakan dalam proyek Arduino:</p>
+                <ul class="content-list">
+                    <li><b>Servo Standard</b> - Mempunyai rentang gerak 180 derajat dan cocok untuk lengan robot</li>
+                    <li><b>Servo Continuous</b> - Dapat berputar terus menerus serta digunakan seperti motor DC dengan kontrol arah & kecepatan</li>
+                </ul>
+                <h2>3. Cara Kerja</h2>
+                <p>
+                    Servo bekerja menggunakan sinyal PWM (Pulse Width Modulation).<br>Ketika diberi sinyal:
+                </p>
+                <ul class="content-list">
+                    <li>Sinyal dikirim dari Arduino ke servo</li>
+                    <li>Lebar pulsa menentukan posisi sudut</li>
+                    <li>Umumnya:
+                        <ul class="content-list2">
+                            <li>1ms → 0 derajat</li>
+                            <li>1.5ms → 90 derajat</li>
+                            <li>2ms → 180 derajat</li>
+                        </ul>
+                    </li>
+                </ul>
+                <h2>4. Koneksi Servo</h2>
+                <p>
+                    Servo biasanya memiliki 3 kabel:
+                </p>
+                <ul class="content-list">
+                    <li>Merah → VCC (5V)</li>
+                    <li>Hitam/Abu-abu → GND</li>
+                    <li>Orange/Kuning → Signal (Pin PWM di Arduino)</li>
+                </ul>
+
+                <h2>5. Contoh Kode Arduino untuk Servo</h2>
+                <h3>Program Dasar</h3>
+                <pre class="code-box"><code>
+                    #include <Servo.h>
+
+                    Servo myServo;
+
+                    void setup() {
+                        myServo.attach(9); // pin signal
+                    }
+
+                    void loop() {
+                        myServo.write(0);   // posisi 0 derajat
+                        delay(1000);
+
+                        myServo.write(90);  // posisi 90 derajat
+                        delay(1000);
+
+                        myServo.write(180); // posisi 180 derajat
+                        delay(1000);
+                    }
+                    </code></pre>
+                <h3>Servo Sweep (Gerak Bolak-balik)</h3>
+                <pre class="code-box"><code>
+                    #include <Servo.h>
+
+                    Servo myServo;
+
+                    void setup() {
+                    m   yServo.attach(9);
+                    }
+
+                    void loop() {
+                        for (int pos = 0; pos <= 180; pos++) {
+                            myServo.write(pos);
+                            delay(15);
+                        }
+
+                        for (int pos = 180; pos >= 0; pos--) {
+                            myServo.write(pos);
+                            delay(15);
+                        }
+                    }
+                    </code></pre>
+                <h2>6. Kesimpulan</h2>
+                <p>
+                    Servo merupakan komponen penting dalam Arduino untuk membuat gerakan bolak-balik.
+                    Dengan penggunaan yang tepat, Servo dapat membantu membuat proyek lebih interaktif.
+                </p>
+            </div>
+
+            <div id="ultrasonik" class="content">
+                <h1>Ultrasonik</h1>
+                <img src="ultrasonik.jpg" alt="Ultrasonik Image">
+                <p>
+                    Sensor ultrasonik adalah perangkat yang digunakan untuk mengukur jarak suatu objek dengan memanfaatkan gelombang suara berfrekuensi tinggi (ultrasonik), biasanya di atas 20 kHz (tidak dapat didengar manusia). Sensor ini sering digunakan dalam proyek Arduino untuk deteksi jarak, obstacle avoidance, dan aplikasi robotika lainnya.
+                </p>
+                <h2>1. Fungsi Ultrasonik</h2>
+                <p>Ultrasonik digunakan untuk:</p>
+                <ul class="content-list">
+                    <li>Deteksi obstacle</li>
+                    <li>Obstacle avoidance</li>
+                    <li>Sistem otomatisasi</li>
+                </ul>
+                <h2>2. Cara Kerja</h2>
+                <p>
+                    Cara kerja sensor ultrasonik sebagai berikut:
+                </p>
+                <ul class="content-list">
+                    <li>Sinyal dikirim dari Arduino ke sensor ultrasonik</li>
+                    <li>Sensor ultrasonik mengirimkan gelombang suara ultrasonik melaui transduser (TRIG)</li>
+                    <li>Gelombang suara dipantulkan oleh objek dan diterima kembali oleh sensor (ECHO)</li>
+                    <li>Waktu tempuh gelombang suara digunakan untuk menghitung jarak ke objek</li>
+                </ul>
+                <h2>3. Spesifikasi Ultrasonik</h2>
+                <p>
+                    Beberapa spesifikasi penting dari sensor ultrasonik:
+                </p>
+                <ul class="content-list">
+                    <li>Jarak ukur: 2 cm - 400 cm</li>
+                    <li>Resolusi: 0.3 cm</li>
+                    <li>Frekensi: 40 kHz</li>
+                </ul>
+                <h2>4. Koneksi Ultrasonik</h2>
+                <p>
+                    Sensor ultrasonik biasanya memiliki 4 kabel:
+                </p>
+                <ul class="content-list">
+                    <li>VCC → 5V</li>
+                    <li>TRIG → Pin 9</li>
+                    <li>ECHO → Pin 10</li>
+                    <li>GND → GND</li>
+                </ul>
+
+                <h2>5. Contoh Kode Arduino untuk Ultrasonik</h2>
+                <pre class="code-box"><code>
+                    #define trigPin 9
+                    #define echoPin 10
+
+                    long durasi;
+                    int jarak;
+
+                    void setup() {
+                        pinMode(trigPin, OUTPUT);
+                        pinMode(echoPin, INPUT);
+                        Serial.begin(9600);
+                    }
+
+                    void loop() {
+                        digitalWrite(trigPin, LOW);
+                        delayMicroseconds(2);
+
+                        digitalWrite(trigPin, HIGH);
+                        delayMicroseconds(10);
+                        digitalWrite(trigPin, LOW);
+
+                        durasi = pulseIn(echoPin, HIGH);
+
+                        jarak = durasi / 58;
+
+                        Serial.print("Jarak: ");
+                        Serial.print(jarak);
+                        Serial.println(" cm");
+
+                        delay(500);
+                    }
+                    </code></pre>
+                    
+                <h2>6. Kesimpulan</h2>
+                <p>
+                    Ultrasonik merupakan komponen penting dalam Arduino untuk membuat sistem deteksi jarak.
+                    Dengan penggunaan yang tepat, Ultrasonik dapat membantu membuat proyek lebih interaktif.
+                </p>
+            </div>
+
+            <div id="keypad" class="content">
+                <h1>Keypad Arduino</h1>
+                <img src="keypad.jpg" alt="Keypad Image">
+                <h2>1. Pengertian Keypad</h2>
+                <p>
+                    Keypad adalah perangkat input berupa tombol-tombol yang digunakan untuk memasukkan data ke dalam sistem Arduino. 
+                    Keypad sering digunakan pada sistem keamanan, password door lock, kalkulator, dan menu navigasi.
+                </p>
+
+                <h2>2. Jenis Keypad</h2>
+                <ul class="content-list">
+                    <li><b>Keypad 3x4</b> → 12 tombol (angka 0-9, *, #)</li>
+                    <li><b>Keypad 4x4</b> → 16 tombol (angka, huruf A-D, simbol)</li>
+                </ul>
+
+                <h2>3. Cara Kerja Keypad</h2>
+                <p>
+                    Keypad bekerja menggunakan sistem matriks baris (row) dan kolom (column). 
+                    Arduino akan membaca kombinasi antara baris dan kolom untuk mengetahui tombol mana yang ditekan.
+                </p>
+
+                <h2>4. Komponen yang Dibutuhkan</h2>
+                <ul class="content-list">
+                    <li>Arduino Uno</li>
+                    <li>Keypad 3x4 atau 4x4</li>
+                    <li>Kabel jumper</li>
+                </ul>
+
+                <h2>5. Wiring (Koneksi)</h2>
+                <p>
+                    Keypad memiliki beberapa pin (biasanya 7 atau 8). Pin tersebut dihubungkan ke pin digital Arduino.
+                </p>
+                <p>
+                    Contoh koneksi keypad 4x4:
+                </p>
+                <ul class="content-list">
+                    <li>Row1 → Pin 9</li>
+                    <li>Row2 → Pin 8</li>
+                    <li>Row3 → Pin 7</li>
+                    <li>Row4 → Pin 6</li>
+                    <li>Col1 → Pin 5</li>
+                    <li>Col2 → Pin 4</li>
+                    <li>Col3 → Pin 3</li>
+                    <li>Col4 → Pin 2</li>
+                </ul>
+                <h2>6. Library yang Digunakan</h2>
+                <p>
+                    Gunakan library <b>Keypad.h</b> untuk mempermudah pembacaan tombol.
+                </p>
+
+                <h2>7. Contoh Program Arduino</h2>
+                <pre class="code-box"><code>
+                    #include &lt;Keypad.h&gt;
+
+                    const byte ROWS = 4; 
+                    const byte COLS = 4; 
+                    char keys[ROWS][COLS] = {
+                        {'1','2','3','A'},
+                        {'4','5','6','B'},
+                        {'7','8','9','C'},
+                        {'*','0','#','D'}
+                    };
+                    byte rowPins[ROWS] = {9, 8, 7, 6}; 
+                    byte colPins[COLS] = {5, 4, 3, 2}; 
+
+                    Keypad keypad = Keypad( makeKeymap(keys), rowPins, colPins, ROWS, COLS );
+
+                    void setup() {
+                        Serial.begin(9600);
+                    }
+
+                    void loop() {
+                        char key = keypad.getKey();
+
+                        if (key) {
+                            Serial.println(key);
+                        }
+                    }
+                </code></pre>
+
+                <h2>8. Penjelasan Program</h2>
+                <ul class="content-list">
+                    <li><b>keys[][]</b> → Menentukan layout tombol</li>
+                    <li><b>rowPins & colPins</b> → Pin Arduino yang terhubung ke keypad</li>
+                    <li><b>keypad.getKey()</b> → Membaca tombol yang ditekan</li>
+                </ul>
+
+                <h2>9. Contoh Aplikasi</h2>
+                <ul class="content-list">
+                    <li>Sistem password pintu</li>
+                    <li>Kalkulator sederhana</li>
+                    <li>Menu LCD berbasis keypad</li>
+                    <li>Sistem voting</li>
+                </ul>
+
+                <h2>10. Kesimpulan</h2>
+                <p>
+                    Keypad adalah perangkat input sederhana namun sangat berguna dalam berbagai proyek Arduino. 
+                    Dengan bantuan library Keypad.h, pembacaan tombol menjadi lebih mudah dan efisien.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showContent(event, id) {
+            event.preventDefault();
+
+            const contents = document.querySelectorAll('.content');
+            const links = document.querySelectorAll('.sub-nav a');
+
+            contents.forEach(c => {
+                c.classList.remove('active')
+            });
+            links.forEach(l => {
+                l.classList.remove('active')
+            });
+
+            const activeContent = document.getElementById(id);
+            activeContent.classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+    <footer>
+        <p>&copy; 2026 Website Arduino Sederhana</p>
+    </footer>
+    <script src = "script.js"></script>
+</body>
+</html>
